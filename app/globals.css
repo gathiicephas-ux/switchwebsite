@@ -1,26 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --orange: #FF5A1F;
+  --gold: #D8A44D;
+  --black: #0A0A0A;
+  --dark: #222222;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Manrope', sans-serif;
+  background: #0A0A0A;
+  color: #fff;
+  overflow-x: hidden;
 }
+
+/* Hero text animation */
+.hero-line { display: block; overflow: hidden; }
+.hero-line span {
+  display: block;
+  transform: translateY(110%);
+  animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-line:nth-child(1) span { animation-delay: 0.6s; }
+.hero-line:nth-child(2) span { animation-delay: 0.75s; }
+.hero-line:nth-child(3) span { animation-delay: 0.9s; }
+.hero-line:nth-child(4) span { animation-delay: 1.05s; }
+@keyframes slideUp { to { transform: translateY(0); } }
+
+.hero-fade { opacity: 0; animation: fadeIn 0.7s ease forwards; }
+.hero-fade-1 { animation-delay: 1.2s; }
+.hero-fade-2 { animation-delay: 1.4s; }
+.hero-fade-3 { animation-delay: 1.6s; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Service card bar */
+.service-card { position: relative; }
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: #FF5A1F;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.service-card:hover::after { transform: scaleX(1); }
+
+/* WhatsApp pulse */
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+}
+.wa-pulse { animation: waPulse 2.4s ease infinite; }
